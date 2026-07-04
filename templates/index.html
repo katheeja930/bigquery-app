@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Hub</title>
+    <meta name="description" content="View, search, filter and tweet the latest BigQuery release notes.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <div class="app-container">
+        <!-- Main Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>BigQuery <span>Release Hub</span></h1>
+                    <p class="subtitle">Stay updated with Google Cloud BigQuery developments</p>
+                </div>
+            </div>
+            
+            <div class="action-area">
+                <span class="last-updated" id="last-updated-time">Last updated: Loading...</span>
+                <button id="btn-refresh" class="btn btn-primary" title="Refresh Release Notes">
+                    <i id="spinner-icon" class="fa-solid fa-arrows-rotate"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search and Filters Section -->
+        <section class="controls-card">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search release notes by keywords (e.g. ML, reservation, JSON)...">
+            </div>
+            
+            <div class="filter-categories" id="filter-container">
+                <button class="filter-chip active" data-category="all">All Updates</button>
+                <button class="filter-chip" data-category="feature"><span class="badge badge-feature"></span> Features</button>
+                <button class="filter-chip" data-category="change"><span class="badge badge-change"></span> Changes</button>
+                <button class="filter-chip" data-category="deprecation"><span class="badge badge-deprecation"></span> Deprecations</button>
+                <button class="filter-chip" data-category="general"><span class="badge badge-general"></span> General / Other</button>
+            </div>
+        </section>
+
+        <!-- Main Feed Grid -->
+        <main class="release-feed" id="release-feed">
+            <!-- Loading Skeleton -->
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </main>
+    </div>
+
+    <!-- Floating Action Bar for Selected Tweets -->
+    <div class="floating-action-bar" id="floating-bar">
+        <div class="bar-content">
+            <span class="selection-count"><i class="fa-solid fa-square-check"></i> <span id="selected-count-val">0</span> update(s) selected</span>
+            <div class="bar-actions">
+                <button id="btn-clear-selection" class="btn btn-secondary btn-sm">Clear</button>
+                <button id="btn-tweet-selected" class="btn btn-tweet">
+                    <i class="fa-brands fa-x-twitter"></i> Tweet Selected
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script file -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
